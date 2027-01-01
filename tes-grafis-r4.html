@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tes Grafis MBG R4</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1120;color:#f8fafc;font:15px system-ui,sans-serif}main{position:relative;z-index:10;pointer-events:none;padding:18px;max-width:650px;margin:0 auto}a,button{pointer-events:auto;color:white;background:#1e40af;border:1px solid #60a5fa;border-radius:9px;padding:9px 12px;text-decoration:none;font:600 13px system-ui;cursor:pointer}h1{font-size:23px;margin:0 0 6px}p{margin:8px 0;color:#cbd5e1;line-height:1.4}#status{background:#172033;border-radius:12px;padding:13px;margin:14px 0;white-space:pre-wrap;font:13px/1.5 monospace;pointer-events:auto}canvas{position:fixed;inset:0;display:block;touch-action:none}.panel{background:rgba(2,6,23,.88);padding:15px;border-radius:15px}.links{display:flex;flex-wrap:wrap;gap:8px} @media(max-height:620px){.panel{padding:10px}p{font-size:12px}#status{padding:6px;margin:7px 0}}
+</style>
+</head>
+<body>
+<main><div class="panel"><h1>Tes Grafis • R4</h1>
+<p>Di bawah panel ini harus tampak tiga objek berwarna merah, hijau, dan biru. Kubus biru juga memiliki pola kotak-kotak.</p>
+<div id="status" aria-live="polite">Memulai WebGL…</div>
+<div class="links"><a href="index-v4.html">Portal R4</a><a href="tes-grafis-r4.html?safe=1">Mode darurat</a><a href="tes-grafis-r4.html">Mode aman</a></div></div>
+</main>
+<script src="shared/three-r128-r4.min.js"></script>
+<script src="shared/three-fx-r4.js"></script>
+<script>
+(function() {
+ const label=document.getElementById('status');
+ if(!window.THREE || !window.MBGFX){label.textContent='GAGAL: file Three.js / renderer R4 tidak ditemukan. Ekstrak atau unggah seluruh folder.'; return;}
+ const renderer=MBGFX.createRenderer();
+ if (!renderer) { label.textContent='GAGAL: konteks WebGL tidak tersedia.'; return; }
+ const scene=new THREE.Scene(); scene.background=new THREE.Color(0x111827).convertSRGBToLinear();
+ const camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,.1,100);
+ camera.position.set(0,2.2,7.5); camera.lookAt(0,.7,0);
+ const canvas=document.createElement('canvas');canvas.width=128;canvas.height=128;
+ const ctx=canvas.getContext('2d');
+ for(let y=0;y<4;y++)for(let x=0;x<4;x++){ctx.fillStyle=(x+y)%2?'#164baf':'#6ad8ff';ctx.fillRect(x*32,y*32,32,32);}
+ const tex=new THREE.CanvasTexture(canvas);tex.encoding=THREE.sRGBEncoding;
+ const shapes=[
+  new THREE.Mesh(new THREE.BoxGeometry(1.2,1.2,1.2),new MBGFX.CompatMaterial({color:0xf43f5e})),
+  new THREE.Mesh(new THREE.SphereGeometry(.78,24,18),new MBGFX.CompatMaterial({color:0x22c55e})),
+  new THREE.Mesh(new THREE.BoxGeometry(1.2,1.2,1.2),new MBGFX.CompatMaterial({map:tex}))
+ ];
+ shapes.forEach((s,i)=>{s.position.set((i-1)*1.85,-.7,0);s.rotation.set(.2,.4,0);scene.add(s)});
+ function fit(){
+  camera.aspect=innerWidth/innerHeight;
+  camera.fov=THREE.MathUtils.radToDeg(2*Math.atan(Math.tan(THREE.MathUtils.degToRad(45/2))*Math.max(1,1.25/camera.aspect)));
+  camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight);
+ }
+ fit(); window.addEventListener('resize',fit);
+ // Render/read a known color swatch on a standard RGBA8 render target once.
+ let verification='Belum diuji';
+ try {
+  const probe=new THREE.Scene(), cam=new THREE.OrthographicCamera(-1,1,1,-1,0.1,10);
+  cam.position.z=3;
+  const plane=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new MBGFX.CompatMaterial({color:0x20c060}));
+  probe.add(plane);const target=new THREE.WebGLRenderTarget(16,16);
+  renderer.setRenderTarget(target); MBGFX.render(renderer,probe,cam);
+  const pixel=new Uint8Array(4); renderer.readRenderTargetPixels(target,8,8,1,1,pixel);
+  renderer.setRenderTarget(null); target.dispose();
+  verification=pixel[1]>35&&pixel[1]>pixel[0]&&pixel[1]>pixel[2]?'LULUS (piksel hijau terbaca)':'GAGAL / warna tidak sesuai: '+Array.from(pixel).join(', ');
+ }catch(err){renderer.setRenderTarget(null);verification='GAGAL: '+err.message}
+ label.textContent='Build: '+MBGFX.BUILD+'\nThree.js: r'+THREE.REVISION+' | WebGL '+(renderer.capabilities.isWebGL2?'2':'1')+'\nMaterial: Basic / tanpa PBR\nTes piksel: '+verification;
+ function animate(){requestAnimationFrame(animate);shapes.forEach((s,i)=>s.rotation.y+=.009+i*.001);MBGFX.render(renderer,scene,camera);}
+ animate();
+})();
+</script>
+</body></html>

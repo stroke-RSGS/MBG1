@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>MBG — Main Browser Gratis | R4</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b1425"><link rel="icon" href="icons/icon-192.png">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  :root{
+    --bg:#070c17;--card:#111a2e;--border:rgba(255,255,255,0.12);
+    --red:#dc2626;--gold:#facc15;--green:#22c55e;--cyan:#38bdf8;--muted:#94a3b8;
+  }
+  html,body{min-height:100%;background:radial-gradient(circle at 20% 0%,#1f1126 0%,#091124 42%,#050912 100%);color:#f8fafc;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden;}
+
+  /* Parody Ticker */
+  .ticker{background:linear-gradient(90deg,#7f1d1d,#991b1b,#7f1d1d);color:#fef08a;font-size:11.5px;font-weight:800;letter-spacing:.4px;overflow:hidden;white-space:nowrap;border-bottom:1px solid rgba(250,204,21,0.35);padding:5px 0;}
+  .ticker span{display:inline-block;padding-left:100%;animation:marq 26s linear infinite;}
+  @keyframes marq{from{transform:translateX(0);}to{transform:translateX(-100%);}}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:16px 14px 40px;}
+
+  /* Header */
+  header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 0 18px;border-bottom:1px solid var(--border);margin-bottom:18px;}
+  .brand{display:flex;align-items:center;gap:12px;}
+  .logo{width:54px;height:54px;border-radius:16px;background:linear-gradient(155deg,#dc2626 0%,#991b1b 48%,#f8fafc 50%,#cbd5e1 100%);border:2px solid #fde047;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;box-shadow:0 8px 26px rgba(220,38,38,0.45);position:relative;}
+  .logo b{font-size:17px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,0.85);letter-spacing:.5px;line-height:1;}
+  .logo small{font-size:8px;color:#0f172a;font-weight:900;margin-top:4px;letter-spacing:.6px;}
+  .brand h1{font-size:22px;font-weight:900;letter-spacing:-.2px;line-height:1.1;}
+  .brand h1 em{font-style:normal;color:#fde047;}
+  .brand p{font-size:12px;color:var(--muted);margin-top:2px;}
+  .brand p strong{color:#f8fafc;}
+
+  .h-stats{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .stat-pill{display:flex;align-items:center;gap:7px;padding:7px 12px;border-radius:13px;background:rgba(17,26,46,0.82);border:1px solid var(--border);font-size:12px;font-weight:800;}
+  .stat-pill .val{color:#fde047;font-size:13.5px;}
+  .icon-btn{padding:8px 11px;border-radius:12px;background:rgba(17,26,46,0.85);border:1px solid var(--border);color:#fff;font-size:12px;font-weight:800;cursor:pointer;transition:.15s;}
+  .icon-btn:hover{border-color:rgba(255,255,255,0.32);}
+
+  /* Hero Ambil Jatah Banner */
+  .hero{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;background:linear-gradient(125deg,rgba(153,27,27,0.42),rgba(17,26,46,0.9) 55%,rgba(22,101,52,0.34));border:1px solid rgba(250,204,21,0.28);border-radius:22px;padding:20px;margin-bottom:22px;align-items:center;box-shadow:0 16px 46px rgba(0,0,0,0.45);position:relative;overflow:hidden;}
+  .hero h2{font-size:21px;font-weight:900;margin-bottom:5px;}
+  .hero p{font-size:13px;color:#cbd5e1;line-height:1.45;}
+  .jatah-box{display:flex;flex-direction:column;align-items:flex-end;gap:6px;}
+  .btn-jatah{width:100%;max-width:250px;padding:15px 18px;border:2px solid #fde047;border-radius:16px;background:linear-gradient(135deg,#dc2626,#ea580c);color:#fff;font-size:16px;font-weight:900;letter-spacing:.6px;cursor:pointer;box-shadow:0 10px 28px rgba(220,38,38,0.5);display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s;}
+  .btn-jatah:hover{transform:translateY(-2px);}
+  .btn-jatah:active{transform:scale(.95);}
+  .btn-jatah.cool{background:linear-gradient(135deg,#334155,#1e293b);border-color:#64748b;box-shadow:none;color:#cbd5e1;}
+  .jatah-meta{font-size:11px;color:#fde047;font-weight:700;text-align:right;}
+
+  /* Filter tabs */
+  .tabs{display:flex;gap:8px;align-items:center;margin-bottom:16px;flex-wrap:wrap;}
+  .tab{padding:9px 15px;border-radius:12px;background:rgba(17,26,46,0.8);border:1px solid var(--border);color:#cbd5e1;font-size:12.5px;font-weight:800;cursor:pointer;transition:.15s;}
+  .tab.active{background:linear-gradient(90deg,#dc2626,#b91c1c);border-color:#fca5a5;color:#fff;box-shadow:0 6px 18px rgba(220,38,38,0.35);}
+  .tab.aseng.active{background:linear-gradient(90deg,#0284c7,#7c3aed);border-color:#7dd3fc;}
+
+  .sec-head{display:flex;align-items:center;justify-content:space-between;margin:18px 0 12px;gap:10px;}
+  .sec-head h3{font-size:17px;font-weight:900;display:flex;align-items:center;gap:8px;}
+  .sec-head .tag{font-size:10px;padding:3px 8px;border-radius:99px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;}
+  .tag-id{background:rgba(220,38,38,0.25);color:#fca5a5;border:1px solid rgba(239,68,68,0.45);}
+  .tag-gl{background:rgba(56,189,248,0.2);color:#7dd3fc;border:1px solid rgba(56,189,248,0.45);}
+
+  /* Friv-style 3D Tilt Grid */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px;}
+  .card{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:linear-gradient(165deg,#142038,#0c1324);border:1px solid var(--border);border-radius:20px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,0.42);transition:transform .2s,border-color .2s,box-shadow .2s;position:relative;}
+  .card:hover{transform:translateY(-6px) scale(1.015);border-color:rgba(250,204,21,0.55);box-shadow:0 22px 44px rgba(0,0,0,0.6);}
+  .card.aseng:hover{border-color:rgba(56,189,248,0.65);}
+  .thumb{width:100%;aspect-ratio:16/10;position:relative;overflow:hidden;background:#0f172a;}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+  .thumb svg{width:100%;height:100%;display:block;}
+  .badge-3d{position:absolute;top:10px;left:10px;padding:3px 8px;border-radius:8px;background:rgba(2,6,23,0.78);border:1px solid #fde047;color:#fde047;font-size:10px;font-weight:900;letter-spacing:.6px;backdrop-filter:blur(6px);}
+  .badge-cat{position:absolute;top:10px;right:10px;padding:3px 8px;border-radius:8px;font-size:10px;font-weight:800;backdrop-filter:blur(6px);}
+  .badge-cat.id{background:rgba(185,28,28,0.85);color:#fff;}
+  .badge-cat.gl{background:rgba(2,132,199,0.85);color:#fff;}
+  .card-body{padding:14px 14px 15px;display:flex;flex-direction:column;gap:5px;flex:1;}
+  .card-title{font-size:16.5px;font-weight:900;display:flex;justify-content:space-between;align-items:center;gap:6px;}
+  .card-desc{font-size:12px;color:#94a3b8;line-height:1.45;flex:1;}
+  .card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:9px;border-top:1px solid rgba(255,255,255,0.08);font-size:11.5px;font-weight:800;}
+  .play-cta{padding:6px 12px;border-radius:10px;background:linear-gradient(90deg,#dc2626,#ea580c);color:#fff;font-size:11.5px;}
+  .card.aseng .play-cta{background:linear-gradient(90deg,#0284c7,#7c3aed);}
+
+  /* Ad Slot Preview */
+  .ad-slot{display:none;margin:14px 0;padding:14px;border:1.5px dashed rgba(250,204,21,0.4);border-radius:16px;background:rgba(250,204,21,0.06);text-align:center;font-size:12px;color:#fde68a;}
+  .ad-slot.show{display:block;}
+
+  /* Confetti piece */
+  .cf{position:fixed;width:9px;height:9px;border-radius:2px;pointer-events:none;z-index:999;animation:cfFall 1.15s ease-out forwards;}
+  @keyframes cfFall{0%{transform:translate(0,0) rotate(0deg);opacity:1;}100%{transform:translate(var(--dx),var(--dy)) rotate(720deg);opacity:0;}}
+
+  footer{margin-top:34px;padding-top:20px;border-top:1px solid var(--border);text-align:center;color:#64748b;font-size:12px;line-height:1.65;}
+  footer strong{color:#cbd5e1;}
+  .stamp-parody{display:inline-block;margin-top:8px;padding:4px 12px;border:1.5px dashed rgba(239,68,68,0.5);border-radius:8px;color:#fca5a5;font-size:10.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;transform:rotate(-1.2deg);}
+
+  @media (max-width:900px){ .grid{grid-template-columns:repeat(2,1fr);} .hero{grid-template-columns:1fr;} .jatah-box{align-items:stretch;} .btn-jatah{max-width:none;} .jatah-meta{text-align:center;} }
+  @media (max-width:560px){ .grid{grid-template-columns:1fr;} .brand h1{font-size:19px;} }
+  #r4-hub{background:#101b2d;border:1px solid #30445e;border-radius:20px;padding:20px;margin:24px 0}
+  .r4h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.r4h h2{font-size:22px}.r4h p{font-size:12px;color:#a6bbd3;margin-top:4px}
+  .r4wallet{white-space:nowrap;color:#fcd34d;font-weight:800;font-size:14px}.r4tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .r4tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.r4tile{display:flex;flex-direction:column;gap:8px;background:#19283e;border:1px solid #334964;border-radius:14px;padding:14px;min-width:0}
+  .r4tile strong{font-size:14px}.r4tile small,.r4reward,.r4meta{font-size:12px;color:#9cb4d0}.r4reward{color:#facc15;margin-top:4px}.r4track{height:6px;background:#0b1425;border-radius:8px;overflow:hidden}.r4track i{display:block;background:#4dd3ad;height:100%}.r4meta{margin:16px 0 10px}.r4swatch{height:36px;border-radius:8px}.r4big{font-size:27px;font-weight:900;color:#8de3ff}
+  .r4select{padding:8px 10px;background:#121e33;color:#fff;border:1px solid #40536e;border-radius:10px;font:700 12px system-ui}
+  @media(max-width:650px){.r4tiles{grid-template-columns:repeat(2,minmax(0,1fr));}.r4tile{padding:11px;}.r4h{align-items:flex-start}#r4-hub{padding:14px}.r4h h2{font-size:19px}}
+  @media(max-width:350px){.r4tiles{grid-template-columns:1fr}}
+  @media(prefers-reduced-motion:reduce){.ticker span{animation:none;padding:0}.card{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+
+<div class="ticker"><span>📢 INFO KOPGAB MERAH PUTIH: R4: enam game dengan misi, skin, progres lokal dan grafis adaptif • Pilih kualitas di menu grafis • Main di HP dan PC &nbsp;&nbsp;&nbsp;&nbsp;</span></div>
+
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo"><b>MBG</b><small>GRATIS</small></div>
+      <div>
+        <h1>Main Browser Gratis <em>3D • R4</em></h1>
+        <p>Portal Resmi Parodi • Kelolaan <strong>Kopgab Merah Putih</strong></p>
+      </div>
+    </div>
+    <div class="h-stats">
+      <div class="stat-pill"><span id="rank-badge">🪪</span><span id="rank-title">Warga Baru</span></div>
+      <div class="stat-pill"><span>🪙</span><span class="val" id="ui-coins">500</span></div>
+      <button class="icon-btn" id="btn-ad-toggle" title="Tampilkan slot iklan">💰 Slot Iklan</button>
+      <label for="r4-portal-quality" style="font-size:12px;font-weight:700">Grafis <select class="r4select" id="r4-portal-quality" aria-label="Pilih kualitas grafis"></select></label>
+      <button class="icon-btn" id="r4-install" hidden>Instal aplikasi</button>
+      <a class="icon-btn" href="#r4-hub" style="text-decoration:none">🏆 Progres</a>
+      <a class="icon-btn" href="tes-grafis-r4.html" style="text-decoration:none;">Tes Grafis</a>
+      <button class="icon-btn" id="btn-sound" title="Suara">🔊</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h2>Enam dunia, satu portal.</h2>
+      <p>Pilih game favorit, selesaikan misi, koleksi skin, dan lanjutkan progres simulator kapan saja. Seluruh game menggunakan renderer 3D kompatibilitas.</p>
+    </div>
+    <div class="jatah-box">
+      <button class="btn-jatah" id="btn-jatah">🎟️ AMBIL JATAH</button>
+      <div class="jatah-meta" id="jatah-meta">Bonus gratis tersedia • Streak: 0x</div>
+    </div>
+  </section>
+
+  <div class="ad-slot" id="ad-top">
+    <strong>[ SLOT IKLAN LEADERBOARD 728x90 / RESPONSIVE ]</strong> — Tempatkan kode Google AdSense H5 Games / Poki / CrazyGames di sini untuk monetisasi portal.
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-filter="all">🎮 Semua game</button>
+    <button class="tab" data-filter="local">🇮🇩 Local Pride (3)</button>
+    <button class="tab aseng" data-filter="aseng">🌐 Antek Aseng (3)</button>
+  </div>
+
+  <!-- LOCAL PRIDE SECTION -->
+  <div id="sec-local">
+    <div class="sec-head">
+      <h3>🇮🇩 Local Pride <span class="tag tag-id">Karya Lokal &amp; Parodi 3D</span></h3>
+    </div>
+    <div class="grid">
+      <!-- 1. MBG Simulator 3D -->
+      <a class="card" href="games/mbg-simulator-r4.html">
+        <div class="thumb">
+          <img src="thumbnails/mbg-simulator.png" alt="Cuplikan gameplay Mbg Simulator" loading="lazy">
+          <span class="badge-3d">✨ 3D UPGRADED</span>
+          <span class="badge-cat id">SIMULATOR</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title"><span>MBG Simulator 3D</span></div>
+          <div class="card-desc">Kelola dapur, pilih tiga menu dengan hasil dan biaya bahan berbeda, bagikan porsi, lalu upgrade. Progres tersimpan otomatis.</div>
+          <div class="card-foot">
+            <span style="color:#fde047;">🏆 <span data-best="mbg-simulator">0</span></span>
+            <span class="play-cta">MAIN ▶</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 2. Kopdes Simulator 3D -->
+      <a class="card" href="games/kopdes-simulator-r4.html">
+        <div class="thumb">
+          <img src="thumbnails/kopdes-simulator.png" alt="Cuplikan gameplay Kopdes Simulator" loading="lazy">
+          <span class="badge-3d">✨ 3D UPGRADED</span>
+          <span class="badge-cat id">SIMULATOR</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title"><span>Kopdes Simulator 3D</span></div>
+          <div class="card-desc">Layani pesanan warga, kelola stok, hadapi perubahan harga pasar, dan perluas gedung koperasi. Progres tersimpan otomatis.</div>
+          <div class="card-foot">
+            <span style="color:#fde047;">🏆 <span data-best="kopdes-simulator">0</span>k</span>
+            <span class="play-cta">MAIN ▶</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 3. Nyelip Tol Jakarta 3D -->
+      <a class="card" href="games/nyelip-tol-jakarta-r4.html">
+        <div class="thumb">
+          <img src="thumbnails/nyelip-tol-jakarta.png" alt="Cuplikan gameplay Nyelip Tol Jakarta" loading="lazy">
+          <span class="badge-3d">✨ 3D UPGRADED</span>
+          <span class="badge-cat id">RACING</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title"><span>Nyelip Tol Jakarta 3D</span></div>
+          <div class="card-desc">Hindari lalu lintas di Jakarta, kelola energi nitro, dan jelajahi variasi cuaca saat skor meningkat.</div>
+          <div class="card-foot">
+            <span style="color:#fde047;">🏆 <span data-best="nyelip-tol-jakarta">0</span></span>
+            <span class="play-cta">MAIN ▶</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- ANTEK ASENG SECTION -->
+  <div id="sec-aseng">
+    <div class="sec-head">
+      <h3>🌐 Antek Aseng <span class="tag tag-gl">Global Dialog-Free 3D</span></h3>
+    </div>
+    <div class="grid">
+      <!-- 4. Sling Orbit 3D -->
+      <a class="card aseng" href="games/sling-orbit-r4.html">
+        <div class="thumb">
+          <img src="thumbnails/sling-orbit.png" alt="Cuplikan gameplay Sling Orbit" loading="lazy">
+          <span class="badge-3d">✨ 3D UPGRADED</span>
+          <span class="badge-cat gl">GRAVITY</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title"><span>Sling Orbit 3D</span></div>
+          <div class="card-desc">Luncurkan kapal menuju orbit berikutnya, kumpulkan bintang, dan taklukkan sektor antariksa yang semakin jauh.</div>
+          <div class="card-foot">
+            <span style="color:#38bdf8;">🏆 <span data-best="sling-orbit">0</span></span>
+            <span class="play-cta">PLAY ▶</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 5. Flow Lock 3D -->
+      <a class="card aseng" href="games/flow-lock-r4.html">
+        <div class="thumb">
+          <img src="thumbnails/flow-lock.png" alt="Cuplikan gameplay Flow Lock" loading="lazy">
+          <span class="badge-3d">✨ 3D UPGRADED</span>
+          <span class="badge-cat gl">PUZZLE</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title"><span>Flow Lock 3D</span></div>
+          <div class="card-desc">Hubungkan 100 papan puzzle bertahap dengan petunjuk, reset papan yang konsisten, dan progres level tersimpan.</div>
+          <div class="card-foot">
+            <span style="color:#38bdf8;">🏆 <span data-best="flow-lock">0</span></span>
+            <span class="play-cta">PLAY ▶</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 6. Slipstream Dash 3D -->
+      <a class="card aseng" href="games/slipstream-dash-r4.html">
+        <div class="thumb">
+          <img src="thumbnails/slipstream-dash.png" alt="Cuplikan gameplay Slipstream Dash" loading="lazy">
+          <span class="badge-3d">✨ 3D UPGRADED</span>
+          <span class="badge-cat gl">ARCADE</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title"><span>Slipstream Dash 3D</span></div>
+          <div class="card-desc">Terbang di jalur neon, kumpulkan cincin boost dan perisai, lalu hindari penghalang yang bergerak.</div>
+          <div class="card-foot">
+            <span style="color:#38bdf8;">🏆 <span data-best="slipstream-dash">0</span></span>
+            <span class="play-cta">PLAY ▶</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <div class="ad-slot" id="ad-bottom">
+    <strong>[ SLOT IKLAN BANNER BAWAH / NATIVE ]</strong> — Cocok untuk unit iklan responsif AdSense / jaringan game HTML5.
+  </div>
+
+  <section id="r4-hub" aria-label="Progres pemain"></section>
+<footer>
+    <strong>MBG (Main Browser Gratis)</strong> — Dikelola oleh <strong>Kopgab Merah Putih</strong><br>
+    Semua game dibangun 100% dengan HTML5 + Three.js WebGL 3D (Tekstur prosedural, geometris 3D, shading warna CPU) tanpa aset eksternal berat.<br>
+    <span class="stamp-parody">Parodi &amp; Hiburan • Bukan Portal Resmi Instansi Mana Pun • Bebas Antri KTP</span>
+  </footer>
+</div>
+
+<script src="shared/mbg-sdk-r4.js"></script>
+<script src="shared/mbg-r4.js"></script>
+<script>
+(function(){
+  const safeGraphics = MBG.R4.profile()==='safe';
+  if (safeGraphics) document.querySelectorAll('a.card').forEach(a => {const u=new URL(a.href);u.searchParams.set('safe','1');a.href=u.href;});
+  MBG.R4.mountPortal();
+  let installEvent;
+  const install=document.getElementById('r4-install');
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;install.hidden=false;});
+  install.onclick=async()=>{if(!installEvent)return;await installEvent.prompt();installEvent=null;install.hidden=true;};
+  if('serviceWorker' in navigator && location.protocol!=='file:')navigator.serviceWorker.register('./sw-r4.js').catch(()=>{});
+  function spawnConfetti(x, y) {
+    const cols = ['#ef4444','#ffffff','#facc15','#22c55e','#38bdf8'];
+    for (let i = 0; i < 34; i++) {
+      const el = document.createElement('div');
+      el.className = 'cf';
+      el.style.left = x + 'px'; el.style.top = y + 'px';
+      el.style.background = cols[i % cols.length];
+      el.style.setProperty('--dx', ((Math.random() - 0.5) * 340) + 'px');
+      el.style.setProperty('--dy', (-80 - Math.random() * 190) + 'px');
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1200);
+    }
+  }
+
+  function refreshPortal() {
+    const st = MBG.getState();
+    const wallet=document.getElementById("r4-wallet");if(wallet)wallet.textContent="🪙 "+st.coins.toLocaleString("id-ID");
+    const rank = MBG.getRank();
+    document.getElementById('ui-coins').textContent = String(st.coins);
+    document.getElementById('rank-badge').textContent = rank.badge;
+    document.getElementById('rank-title').textContent = rank.title;
+    document.getElementById('btn-sound').textContent = st.soundOn ? '🔊' : '🔇';
+    document.querySelectorAll('[data-best]').forEach(el => {
+      el.textContent = String(MBG.getBest(el.dataset.best));
+    });
+    const rem = MBG.jatahRemainingMs();
+    const btn = document.getElementById('btn-jatah');
+    const meta = document.getElementById('jatah-meta');
+    if (rem > 0) {
+      const s = Math.ceil(rem / 1000);
+      btn.classList.add('cool');
+      btn.textContent = '⏳ TUNGGU ' + s + 'd';
+      meta.textContent = 'Sudah ambil ' + st.jatahCount + 'x • Streak: ' + st.streak + 'x';
+    } else {
+      btn.classList.remove('cool');
+      btn.textContent = '🎟️ AMBIL JATAH';
+      meta.textContent = 'Bonus gratis tersedia! • Streak: ' + st.streak + 'x';
+    }
+    const showAds = !!st.adMode;
+    document.getElementById('ad-top').classList.toggle('show', showAds);
+    document.getElementById('ad-bottom').classList.toggle('show', showAds);
+  }
+
+  document.getElementById('btn-jatah').onclick = (e) => {
+    MBG.sfx.unlock();
+    const res = MBG.claimJatah();
+    if (res.ok) {
+      const r = e.currentTarget.getBoundingClientRect();
+      spawnConfetti(r.left + r.width / 2, r.top + r.height / 2);
+      refreshPortal();
+      document.getElementById('jatah-meta').textContent = '🎉 +' + res.bonus + ' Koin MBG! Streak ' + res.streak + 'x';
+    } else {
+      MBG.sfx.error();
+    }
+  };
+
+  document.getElementById('btn-sound').onclick = () => { MBG.toggleSound(); refreshPortal(); };
+  document.getElementById('btn-ad-toggle').onclick = () => {
+    const st = MBG.getState(); st.adMode = !st.adMode; MBG.saveState(st);
+    MBG.sfx.click(); refreshPortal();
+  };
+
+  // Tabs filter
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.onclick = () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const f = tab.dataset.filter;
+      document.getElementById('sec-local').style.display = (f === 'all' || f === 'local') ? 'block' : 'none';
+      document.getElementById('sec-aseng').style.display = (f === 'all' || f === 'aseng') ? 'block' : 'none';
+      MBG.sfx.click();
+    };
+  });
+
+  refreshPortal();
+  setInterval(refreshPortal, 1000);
+})();
+</script>
+</body>
+</html>
